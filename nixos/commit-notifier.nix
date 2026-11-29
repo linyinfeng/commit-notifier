@@ -91,7 +91,7 @@ in {
       '';
 
       path = [
-        pkgs.git
+        pkgs.gitMinimal
       ];
 
       serviceConfig = {
@@ -129,7 +129,7 @@ in {
       '';
 
       path = [
-        pkgs.git
+        pkgs.gitMinimal
       ];
 
       serviceConfig = {
