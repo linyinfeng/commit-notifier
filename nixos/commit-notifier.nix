@@ -103,6 +103,7 @@ in {
           "telegram-bot:${cfg.tokenFiles.telegramBot}"
           "github:${cfg.tokenFiles.github}"
         ];
+        LimitNOFILE = lib.mkDefault "65536:524288";
       };
 
       environment."RUST_LOG" = cfg.rustLog;
