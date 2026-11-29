@@ -108,7 +108,10 @@ in {
       environment."RUST_LOG" = cfg.rustLog;
 
       wantedBy = ["multi-user.target"];
-      after = ["network-online.target"];
+      after = [
+        "network-online.target"
+        "nss-lookup.target"
+      ];
       requires = ["network-online.target"];
     };
 
