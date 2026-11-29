@@ -70,7 +70,7 @@
               name = "commit-notifier-env";
               paths =
                 (with pkgs; [
-                  git
+                  gitMinimal
                   coreutils # for manual operations
                 ])
                 ++ (with pkgs.dockerTools; [
