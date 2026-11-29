@@ -81,8 +81,9 @@ in {
       description = "Git commit notifier";
 
       script = ''
-        export TELOXIDE_TOKEN=$(cat "$CREDENTIALS_DIRECTORY/telegram-bot")
-        export GITHUB_TOKEN=$(cat "$CREDENTIALS_DIRECTORY/github")
+        TELOXIDE_TOKEN=$(<"$CREDENTIALS_DIRECTORY/telegram-bot")
+        GITHUB_TOKEN=$(<"$CREDENTIALS_DIRECTORY/github")
+        export TELOXIDE_TOKEN GITHUB_TOKEN
 
         "${cfg.package}/bin/commit-notifier" \
           --working-dir /var/lib/commit-notifier \
